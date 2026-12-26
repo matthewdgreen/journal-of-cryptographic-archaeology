@@ -13,9 +13,29 @@ with sync_playwright() as playwright:
     page.set_default_timeout(6000)
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('response', lambda response: errors.append(response.url) if response.status >= 400 else None)
-    for path in ('', 'guidelines.html', 'about.html', 'submit.html'):
+    for path in ('', 'archive.html', 'guidelines.html', 'about.html', 'submit.html'):
         page.goto(base + path)
         page.evaluate('document.fonts.ready')
+        expect(page.locator('nav a[href="archive.html"]')).to_have_count(1)
+        if path == 'archive.html':
+            entries = page.locator('.entry')
+            if entries.count():
+                query = page.locator('#search')
+                query.fill('no results for this test query 9d490')
+                expect(page.locator('#count')).to_have_text('No matches')
+                expect(page.locator('.year:visible')).to_have_count(0)
+                query.fill(entries.first.locator('h3').text_content())
+                expect(entries.first).to_be_visible()
+                query.clear()
+                expect(page.locator('.entry:visible')).to_have_count(entries.count())
+                first = entries.first.locator('a[download]')
+                assert first.get_attribute('href') == entries.first.locator('h3 a').get_attribute('href')
+                with page.expect_download() as download:
+                    first.click()
+                with download.value.path().open('rb') as pdf:
+                    assert b'%PDF-' in pdf.read(1024)
+            else:
+                expect(page.locator('.empty')).to_be_visible()
         for width in (320, 390, 740, 768, 900, 1024, 1440):
             page.set_viewport_size({'width': width, 'height': 800})
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (path, width)

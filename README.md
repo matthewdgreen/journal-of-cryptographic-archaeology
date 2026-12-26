@@ -1,10 +1,31 @@
 # Journal of Cryptographic Archeology
 
-[Journal website](https://matthewdgreen.github.io/journal-of-cryptographic-archeology/) · [Author guidelines](https://matthewdgreen.github.io/journal-of-cryptographic-archeology/guidelines.html) · [Submission portal](https://matthewdgreen.github.io/journal-of-cryptographic-archeology/submit.html)
+[Journal website](https://matthewdgreen.github.io/journal-of-cryptographic-archeology/) · [Article archive](https://matthewdgreen.github.io/journal-of-cryptographic-archeology/archive.html) · [Author guidelines](https://matthewdgreen.github.io/journal-of-cryptographic-archeology/guidelines.html) · [Submission portal](https://matthewdgreen.github.io/journal-of-cryptographic-archeology/submit.html)
 
 The journal welcomes new discoveries in the history of cryptography over the past 100 years. AI-written and AI-assisted articles are welcome if they are readable and explicitly disclose AI use.
 
 **Authors** should use the submission portal. Do not put manuscripts, contact details, or draft files in this public repository.
+
+## Publish an article
+
+1. Name the final PDF `Article Title -- Author Name.pdf`. Use a space on either side of the two hyphens. For example, `The Missing Ledger -- Jane Smith and Alex Brown.pdf`.
+2. [Upload the PDF on GitHub](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/upload/main/docs/articles) and choose **Commit changes** on `main`. Only upload material ready to be public.
+3. Wait for [Publish journal](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/actions/workflows/pages.yml) to finish. Check the [archive](https://matthewdgreen.github.io/journal-of-cryptographic-archeology/archive.html). The latest article also appears on the homepage.
+
+Every PDF directly in `docs/articles/` is published. You can upload several at once. If you omit the separator, the filename becomes the title and the byline is omitted. The publication date is the first commit adding that filename, in New York time. For a correction, replace the PDF under the same name to preserve the date and link.
+
+### Optional article details
+
+For long titles, special punctuation, a different publication date, or an abstract, upload a matching JSON file. For example, upload `ledger.pdf` and `ledger.json` together. Each field is optional. Dates affect display and sorting only. Files are public as soon as you commit them.
+
+```json
+{
+  "title": "The Missing Ledger: A Discovery in the Archives",
+  "authors": "Jane Smith and Alex Brown",
+  "date": "2026-12-26",
+  "abstract": "A brief description of the discovery."
+}
+```
 
 ## Opening submissions
 
@@ -20,10 +41,11 @@ The portal prepares an email in the browser. With an inbox configured, authors c
 
 ## Maintenance
 
-GitHub Pages serves the `docs` directory from `main` without a build step. Edit the HTML, CSS, and JavaScript directly. The shared header and footer appear in each of the four HTML files. For a local preview, run the following from the repository root.
+GitHub Actions runs `build.py` on pushes to `main` and deploys the resulting `_site` directory to GitHub Pages. Edit the HTML, CSS, and JavaScript in `docs`. To preview changes locally, use Python 3.9 or later from the repository root. Rerun the build after each edit.
 
 ```sh
-python3 -m http.server 43731 --bind 127.0.0.1 --directory docs
+python3 build.py
+python3 -m http.server 43731 --bind 127.0.0.1 --directory _site
 ```
 
 Visit [localhost](http://127.0.0.1:43731/). With Python Playwright and Google Chrome installed, run `python3 tests/site.py` in a second terminal. Tests simulate both inbox states inside the browser and never send an email.
