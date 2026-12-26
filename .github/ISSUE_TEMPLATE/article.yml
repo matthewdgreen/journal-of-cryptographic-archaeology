@@ -1,0 +1,45 @@
+name: Article submission
+description: Submit a PDF to the Journal of Cryptographic Archeology for public review.
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Use the article title as the issue title.** Read the [author guidelines](https://matthewdgreen.github.io/journal-of-cryptographic-archeology/guidelines.html) before submitting.
+
+        **This is public.** GitHub uploads attachments immediately. Check the PDF and its metadata for private information before attaching it. Leave out private contact details. The editor will reply in this issue. Only accepted articles appear in the journal archive.
+  - type: input
+    id: authors
+    attributes:
+      label: Authors
+      description: List names in publication order.
+    validations:
+      required: true
+  - type: textarea
+    id: discovery
+    attributes:
+      label: What did you discover?
+      description: Give the date or period, the evidence, and what this adds to the history of cryptography over the past 100 years.
+    validations:
+      required: true
+  - type: textarea
+    id: disclosure
+    attributes:
+      label: AI disclosure
+      description: Explain how you used AI and include that statement in the PDF. If you did not use AI, write “No AI was used.”
+    validations:
+      required: true
+  - type: textarea
+    id: manuscript
+    attributes:
+      label: Manuscript
+      description: Drag your PDF into this field and wait for the upload to finish, or paste a public link to the PDF.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Public submission
+      options:
+        - label: I have permission to share this article publicly and for the journal to publish the PDF if accepted.
+          required: true

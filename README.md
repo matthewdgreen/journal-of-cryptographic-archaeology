@@ -4,7 +4,18 @@
 
 The journal welcomes new discoveries in the history of cryptography over the past 100 years. AI-written and AI-assisted articles are welcome if they are readable and explicitly disclose AI use.
 
-**Authors** should use the submission portal. Do not put manuscripts, contact details, or draft files in this public repository.
+## Submit an article
+
+[Open an article submission issue](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/issues/new?template=article.yml) and attach your PDF or link to a public copy. Use the article title as the issue title. The [submission portal](https://matthewdgreen.github.io/journal-of-cryptographic-archeology/submit.html) also lets you prepare a draft locally. Keep the draft JSON on your device.
+
+Alternatively, fork this repository, add your PDF under `docs/articles/` as `Article Title -- Author Name.pdf`, then [open a pull request](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/compare) against `main`. Complete the article template. Use the same issue or branch for revisions.
+
+**Both routes are public.** Check the manuscript, its metadata, and any links before uploading. Include author names, the discovery and evidence, and an explicit AI statement. Keep private contact details out of the submission.
+
+## Review submissions
+
+- [Submission issues](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/issues?q=is%3Aissue+is%3Aopen+label%3Asubmission) carry the `submission` label. For accepted work, publish the approved PDF using the steps below, then close the issue with a link to the published PDF. Closing an issue alone never adds it to the archive.
+- [Pull requests](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/pulls) publish on merge to `main`. Review the PDF and all changed files before merging. An article submission should add only its PDF and optional matching metadata. Close declined PRs without merging.
 
 ## Publish an article
 
@@ -12,7 +23,7 @@ The journal welcomes new discoveries in the history of cryptography over the pas
 2. [Upload the PDF on GitHub](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/upload/main/docs/articles) and choose **Commit changes** on `main`. Only upload material ready to be public.
 3. Wait for [Publish journal](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/actions/workflows/pages.yml) to finish. Check the [archive](https://matthewdgreen.github.io/journal-of-cryptographic-archeology/archive.html). The latest article also appears on the homepage.
 
-Every PDF directly in `docs/articles/` is published. You can upload several at once. If you omit the separator, the filename becomes the title and the byline is omitted. The publication date is the first commit adding that filename, in New York time. For a correction, replace the PDF under the same name to preserve the date and link.
+Every PDF directly in `docs/articles/` is published. You can upload several at once. If you omit the separator, the filename becomes the title and the byline is omitted. The publication date is the first commit adding that filename to the main branch, in New York time. For a correction, replace the PDF under the same name to preserve the date and link.
 
 ### Optional article details
 
@@ -27,18 +38,6 @@ For long titles, special punctuation, a different publication date, or an abstra
 }
 ```
 
-## Opening submissions
-
-Set `editorialEmail` in [docs/config.js](docs/config.js) to the public journal address and commit the change to `main`. For example, replace the empty string with the real inbox in the following line.
-
-```js
-const editorialEmail = "editor@example.org";
-```
-
-The address will be public. Never put credentials in the file. Set the string back to `""` to return to draft-only mode.
-
-The portal prepares an email in the browser. With an inbox configured, authors can open a draft in their mail app or copy the text into webmail. For long messages, the portal offers copy only to avoid truncation. Authors provide a manuscript link or attach a file in their mail app, then send it themselves. The site has no server-side storage, file upload, or delivery confirmation. Downloaded JSON drafts are private to whoever holds the file and include contact details, any manuscript link, and disclosure.
-
 ## Maintenance
 
 GitHub Actions runs `build.py` on pushes to `main` and deploys the resulting `_site` directory to GitHub Pages. Edit the HTML, CSS, and JavaScript in `docs`. To preview changes locally, use Python 3.9 or later from the repository root. Rerun the build after each edit.
@@ -48,7 +47,7 @@ python3 build.py
 python3 -m http.server 43731 --bind 127.0.0.1 --directory _site
 ```
 
-Visit [localhost](http://127.0.0.1:43731/). With Python Playwright and Google Chrome installed, run `python3 tests/site.py` in a second terminal. Tests simulate both inbox states inside the browser and never send an email.
+Visit [localhost](http://127.0.0.1:43731/). With Python Playwright and Google Chrome installed, run `python3 tests/site.py` in a second terminal. Tests check the GitHub links and draft handling without opening a public issue or pull request.
 
 ## Artwork and typography
 

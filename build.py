@@ -17,7 +17,7 @@ ZONE = ZoneInfo('America/New_York')
 def publication_time(pdf):
     # Keep the initial date when a PDF is revised in place.
     timestamp = subprocess.check_output(
-        ['git', '--literal-pathspecs', 'log', '--diff-filter=A',
+        ['git', '--literal-pathspecs', 'log', '--first-parent', '--diff-filter=A',
          '-1', '--format=%ct', '--', pdf.name], cwd=pdf.parent, text=True
     ).strip()
     # Uncommitted files can be previewed locally.

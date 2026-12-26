@@ -1,13 +1,7 @@
 const byId = id => document.getElementById(id);
 const form = byId('submission');
 const review = byId('review');
-const fields = ['title', 'authors', 'email', 'discovery', 'link', 'disclosure'];
-const inbox = editorialEmail.trim();
-const accepting = /^[^\s@?&#,;]+@[^\s@?&#,;]+\.[^\s@?&#,;]+$/.test(inbox);
-
-byId('notice').textContent = accepting
-  ? 'Review your submission here, then send it from your own email account to ' + inbox + '.'
-  : 'Submissions will open soon. You can prepare, review, and save a draft now. The journal cannot receive articles yet.';
+const fields = ['title', 'authors', 'discovery', 'link', 'disclosure'];
 byId('workspace').hidden = false;
 
 function disclosureState() {
@@ -49,7 +43,7 @@ function draft() {
   return entries;
 }
 byId('save').addEventListener('click', () => {
-  const data = JSON.stringify({format: 'jca-1', entries: draft()}, null, 2);
+  const data = JSON.stringify({format: 'jca-2', entries: draft()}, null, 2);
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([data], {type: 'application/json'}));
   link.download = 'JCA-draft.json';
@@ -67,17 +61,21 @@ fileInput.addEventListener('change', async () => {
   try {
     if (file.size > 100000) throw new Error();
     const {format, entries} = JSON.parse(await file.text());
-    if (format !== 'jca-1' || !['yes', 'no', ''].includes(entries.ai) ||
+    if (!['jca-1', 'jca-2'].includes(format) || !['yes', 'no', ''].includes(entries.ai) ||
         fields.some(name => typeof entries[name] !== 'string' ||
           entries[name].length > byId(name).maxLength)) throw new Error();
     if (Object.values(draft()).some(Boolean) &&
         !window.confirm('Replace your current entries with the saved draft?')) return;
+    // Legacy drafts may contain a private email and a restricted manuscript link.
     for (const name of fields) byId(name).value = entries[name];
+    if (format === 'jca-1') byId('link').value = '';
     form.elements.ai.value = entries.ai;
     disclosureState();
     validateFields();
     editDetails();
-    byId('draft-status').textContent = 'Draft loaded. Check the details before continuing.';
+    byId('draft-status').textContent = format === 'jca-1'
+      ? 'Draft loaded without the old email address or manuscript link. Check your text before sharing it publicly.'
+      : 'Draft loaded. Check the details before continuing.';
   } catch {
     byId('draft-status').textContent = 'Could not load this file. Choose a JSON draft saved from this portal.';
   }
@@ -88,31 +86,35 @@ form.addEventListener('submit', event => {
   validateFields();
   if (!form.reportValidity()) return;
   const data = draft();
-  const subject = 'JCA submission — ' + data.title.trim();
-  const body = [
-    'Article title\n' + data.title.trim(),
-    'Authors\n' + data.authors.trim(),
-    'Correspondence\n' + data.email.trim(),
-    'Discovery\n' + data.discovery.trim(),
-    'AI disclosure\n' + (data.ai === 'yes' ? data.disclosure.trim() : 'No AI was used.'),
-    'Manuscript\n' + (data.link.trim() || 'Attached to this email.')
-  ].join('\n\n');
-  const compose = byId('compose');
-  const message = byId('message');
-  message.textContent = 'Subject: ' + subject + '\n\n' + body;
-  let instructions = 'Save your draft and return when submissions open.';
-  if (accepting) {
-    const url = 'mailto:' + inbox + '?subject=' + encodeURIComponent(subject) +
-      '&body=' + encodeURIComponent(body.replaceAll('\n', '\r\n'));
-    // Some mail clients silently truncate long mailto links.
-    compose.hidden = url.length > 1800;
-    if (!compose.hidden) compose.href = url;
-    instructions = (compose.hidden ? 'Copy the text below into an email to ' :
-      'Open your email app or copy the text below into an email to ') + inbox + '.';
+  const values = {
+    title: data.title.trim(),
+    authors: data.authors.trim(),
+    discovery: data.discovery.trim(),
+    disclosure: data.ai === 'yes' ? data.disclosure.trim() : 'No AI was used.',
+    manuscript: data.link.trim()
+  };
+  const lines = [
+    '## ' + values.title,
+    '### Authors\n' + values.authors,
+    '### What did you discover?\n' + values.discovery,
+    '### AI disclosure\n' + values.disclosure
+  ];
+  if (values.manuscript) lines.push('### Manuscript\n' + values.manuscript);
+  byId('message').textContent = lines.join('\n\n');
+
+  // Match the text field IDs in .github/ISSUE_TEMPLATE/article.yml.
+  const url = new URL(byId('issue').href);
+  for (const [name, value] of Object.entries(values)) {
+    if (value) url.searchParams.set(name, value);
   }
-  instructions += data.link.trim() ? ' Check that the editor can access your link.' :
-    ' Remember to attach your manuscript before sending.';
-  byId('instructions').textContent = instructions + ' Nothing has been sent.';
+  const longDraft = url.href.length > 6000;
+  byId('compose').href = longDraft ? byId('issue').href : url.href;
+  byId('compose').textContent = longDraft ? 'Open blank issue form ↗' : 'Continue to GitHub ↗';
+  byId('instructions').textContent = (longDraft
+    ? 'This draft is too long to prefill. Copy the text into the corresponding fields on GitHub.'
+    : 'Continuing sends these details to GitHub in the URL. Check the prefilled fields before creating the public issue.') +
+    (values.manuscript ? ' Make sure your link is public.' : ' Attach your PDF on GitHub.') +
+    ' For a pull request, copy this text into the description instead.';
   byId('copy-status').textContent = '';
   form.hidden = true;
   review.hidden = false;
