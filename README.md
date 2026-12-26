@@ -17,6 +17,14 @@ Alternatively, fork this repository, add your PDF under `docs/articles/` as `Art
 - [Submission issues](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/issues?q=is%3Aissue+is%3Aopen+label%3Asubmission) carry the `submission` label. For accepted work, publish the approved PDF using the steps below, then close the issue with a link to the published PDF. Closing an issue alone never adds it to the archive.
 - [Pull requests](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/pulls) publish on merge to `main`. Review the PDF and all changed files before merging. An article submission should add only its PDF and optional matching metadata. Close declined PRs without merging.
 
+### Submission alerts
+
+[Check article submissions](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/actions/workflows/submissions.yml) runs on Mondays and Thursdays at 9:17 a.m. New York time. It checks open issues for the `submission` label or the journal form headings. It skips pull requests and closed issues. It assigns new submissions to @matthewdgreen through GitHub Actions, which makes the assignment public and triggers GitHub’s notification system. Existing assignments stay in place. Removing the editor from a still-open submission makes it eligible again.
+
+To receive email, enable email for participating notifications in [GitHub notification settings](https://github.com/settings/notifications). The workflow does not send separate email or post comments. It never opens attachments or changes the archive.
+
+To inspect the queue locally with the GitHub CLI, run `python3 check_submissions.py`. Use **Run workflow** on GitHub to run the scan and assign pending submissions immediately. GitHub can disable scheduled workflows after 60 days of repository inactivity. Use **Enable workflow** on the same page to restart it.
+
 ## Publish an article
 
 1. Name the final PDF `Article Title -- Author Name.pdf`. Use a space on either side of the two hyphens. For example, `The Missing Ledger -- Jane Smith and Alex Brown.pdf`.
