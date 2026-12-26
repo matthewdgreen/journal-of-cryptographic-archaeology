@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submission portal · Journal of Cryptographic Archeology</title>
+  <meta name="description" content="Prepare your article details, author information and AI disclosure for the Journal of Cryptographic Archeology.">
+  <link rel="icon" href="assets/seal.svg">
+  <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.remove('no-js')</script>
+  <script src="site.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="portal.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a href="index.html" class="brand" aria-label="Journal of Cryptographic Archeology home"><img src="assets/seal.svg" width="50" height="50" alt="">JCA</a>
+      <button class="menu" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg aria-hidden="true"><use href="assets/icons.svg#menu"/></svg><svg aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">The journal</a>
+        <a href="guidelines.html">Author guidelines</a>
+        <a href="about.html">About</a>
+        <a href="submit.html" class="outline" aria-current="page">Submission portal<svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="portal">
+      <p class="kicker">For contributors</p>
+      <h1>Submission portal</h1>
+      <noscript>Please enable JavaScript to prepare a submission. You can also read the <a href="guidelines.html">author guidelines</a>.</noscript>
+      <div id="workspace" hidden>
+        <p class="notice" id="notice"></p>
+        <div class="layout">
+          <aside>
+            <h2>Before you begin</h2>
+            <p>Describe a new discovery about cryptography in the past 100 years. Write clearly and disclose any AI use in the article and the form.</p>
+            <a href="guidelines.html" target="_blank" rel="noopener">Author guidelines ↗</a>
+            <h2>Your draft</h2>
+            <p>This form works on your device. Save a draft before leaving to keep your entries. The draft includes your contact details and any link you enter.</p>
+            <button class="text-link" id="save" type="button">Save draft</button>
+            <button class="text-link" id="load" type="button">Load draft</button>
+            <input hidden type="file" accept=".json,application/json" id="file">
+            <p role="status" id="draft-status"></p>
+          </aside>
+          <form id="submission" autocomplete="off">
+            <h2>Article details</h2>
+            <label for="title">Article title</label>
+            <input required id="title" maxlength="350">
+            <label for="authors">Author names</label>
+            <input required id="authors" maxlength="600" aria-describedby="byline">
+            <p id="byline" class="hint">List all authors in publication order.</p>
+            <label for="email">Corresponding author’s email</label>
+            <input required id="email" type="email" autocomplete="email" maxlength="254">
+            <label for="discovery">What did you discover?</label>
+            <p id="summary" class="hint">Briefly describe the finding, its date or period, and the evidence behind it.</p>
+            <textarea required id="discovery" rows="5" maxlength="4000" aria-describedby="summary"></textarea>
+            <label for="link">Manuscript link <span>(optional)</span></label>
+            <input id="link" type="url" placeholder="https://" maxlength="2000" aria-describedby="attachment">
+            <p class="hint" id="attachment">Use a link the editor can access or attach the manuscript when you send the email.</p>
+            <fieldset>
+              <legend>AI disclosure</legend>
+              <p>Did you use AI to research, write, or edit this article?</p>
+              <div class="choices">
+                <label><input type="radio" required name="ai" value="yes"> Yes</label>
+                <label><input type="radio" required name="ai" value="no"> No</label>
+              </div>
+              <div id="details" hidden>
+                <label for="disclosure">How did you use AI?</label>
+                <p class="hint" id="policy">Include this disclosure in your article as well.</p>
+                <textarea id="disclosure" rows="4" maxlength="2000" aria-describedby="policy"></textarea>
+              </div>
+            </fieldset>
+            <button class="primary" type="submit">Review submission <svg aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></button>
+          </form>
+          <section id="review" hidden>
+            <h2 tabindex="-1">Review submission</h2>
+            <p id="instructions"></p>
+            <div id="message"></div>
+            <div class="actions">
+              <a id="compose" class="primary" hidden>Open email app <svg aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
+              <button id="copy" type="button" class="outline">Copy email text</button>
+              <button id="edit" type="button" class="text-link">Edit details</button>
+            </div>
+            <p role="status" id="copy-status"></p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="index.html"><img src="assets/seal.svg" width="34" height="34" alt="">Journal of Cryptographic Archeology</a>
+      <div><a href="guidelines.html#ai">AI policy</a><a href="submit.html">Submission portal <svg aria-hidden="true"><use href="assets/icons.svg#up-right"/></svg></a></div>
+    </div>
+  </footer>
+</body>
+</html>
