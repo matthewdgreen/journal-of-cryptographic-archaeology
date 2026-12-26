@@ -17,7 +17,32 @@ class TestSubmissions(unittest.TestCase):
             '### What did you discover?\n\nA letter\n### AI disclosure\nNone\n### Manuscript'))))
         self.assertFalse(is_submission(issue(labels=[], body=None)))
         self.assertFalse(is_submission(issue(state='closed')))
-        self.assertFalse(is_submission(issue(pull_request={})))
+        self.assertTrue(is_submission(issue(pull_request={})))
+        self.assertFalse(is_submission(issue(pull_request={}, state='closed')))
+
+    @patch('check_submissions.api')
+    def test_unlabeled_pr(self, api):
+        pr = issue(pull_request={}, labels=[], body='### AI disclosure')
+        api.return_value = [[{'filename': 'docs/style.css', 'status': 'modified'},
+                             {'filename': 'docs/articles/archive.pdf', 'status': 'removed'},
+                             {'filename': 'docs/other.pdf', 'status': 'added'},
+                             {'filename': 'docs/articles/.hidden.pdf', 'status': 'added'}]]
+        self.assertFalse(is_submission(pr))
+        for status in ('added', 'modified', 'renamed'):
+            api.return_value = [[], [{'filename': 'docs/articles/A Paper.PDF', 'status': status}]]
+            self.assertTrue(is_submission(pr))
+
+    @patch('check_submissions.api')
+    def test_pr_assigned_once(self, api):
+        pr = issue(pull_request={}, labels=[])
+        files = [[{'filename': 'docs/articles/New paper.pdf', 'status': 'added'}]]
+        flagged = dict(pr, assignees=[{'login': EDITOR}])
+        api.side_effect = [[[pr]], files, pr, files, flagged, [[flagged]], files]
+        first = scan(True)
+        self.assertEqual(first['including_pull_requests'], 1)
+        self.assertEqual(first['new_assignments'], 1)
+        self.assertEqual(scan(True)['new_assignments'], 0)
+        self.assertEqual(api.call_args_list[4].args[0], f'{ISSUES}/42/assignees')
 
     @patch('check_submissions.api')
     def test_read_only(self, api):

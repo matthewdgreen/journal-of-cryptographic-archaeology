@@ -19,7 +19,7 @@ Alternatively, fork this repository, add your PDF under `docs/articles/` as `Art
 
 ### Submission alerts
 
-[Check article submissions](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/actions/workflows/submissions.yml) runs on Mondays and Thursdays at 9:17 a.m. New York time. It checks open issues for the `submission` label or the journal form headings. It skips pull requests and closed issues. It assigns new submissions to @matthewdgreen through GitHub Actions, which makes the assignment public and triggers GitHub’s notification system. Existing assignments stay in place. Removing the editor from a still-open submission makes it eligible again.
+[Check article submissions](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/actions/workflows/submissions.yml) runs on Mondays and Thursdays at 9:17 a.m. New York time. It checks open issues and pull requests for the `submission` label. It also recognizes the journal form headings on issues and looks for added, revised, or renamed PDFs directly in `docs/articles/` on pull requests. This includes draft pull requests. It skips closed items and ignores PDF deletions. It assigns new submissions to @matthewdgreen through GitHub Actions, which makes the assignment public and triggers GitHub’s notification system. Existing assignments stay in place. Removing the editor from a still-open submission makes it eligible again.
 
 To receive email, enable email for participating notifications in [GitHub notification settings](https://github.com/settings/notifications). The workflow does not send separate email or post comments. It never opens attachments or changes the archive.
 
