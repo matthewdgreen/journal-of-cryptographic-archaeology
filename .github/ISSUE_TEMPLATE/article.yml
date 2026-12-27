@@ -7,6 +7,8 @@ body:
       value: |
         **Use the article title as the issue title.** Read the [author guidelines](https://cryptoarcheology.org/guidelines.html) before submitting.
 
+        One- and two-page papers are welcome. Submit one PDF of **up to 12 pages**, excluding references and unlimited appendices. Reviewers may skip appendices, so keep essential evidence in the main paper. The [LaTeX template](https://cryptoarcheology.org/templates/jca-article.tex) is optional.
+
         **This is public.** GitHub uploads attachments immediately. Check the PDF and its metadata for private information before attaching it. Leave out private contact details. The editor will reply in this issue. Only accepted articles appear in the journal archive.
   - type: input
     id: authors

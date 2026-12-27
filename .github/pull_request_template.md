@@ -1,6 +1,10 @@
 <!--
 For an article, use its title as the PR title. Everything here is public.
 Add your PDF to docs/articles/ as Article Title -- Author Name.pdf.
+One- and two-page papers are welcome. The main paper may be up to 12 pages,
+excluding references and unlimited appendices. Reviewers may skip appendices.
+Keep essential evidence in the main paper. See the guidelines and optional
+LaTeX template at https://cryptoarcheology.org/guidelines.html#format
 Leave out private contact information. For a site change, replace this template.
 -->
 

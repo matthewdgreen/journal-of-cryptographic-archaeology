@@ -31,22 +31,45 @@
     <article class="reading">
       <p class="kicker">For contributors</p>
       <h1>Author guidelines</h1>
-      <p class="lead">We welcome any readable article that presents a new discovery about cryptography within the past 100 years. If you used AI, say so explicitly.</p>
-      <h2>What we prize most</h2>
-      <p>The best submissions uncover a cryptographic conspiracy or solve a longstanding cryptographic mystery. Tell us what people suspected, what evidence was missing, and how your discovery settles the question.</p>
-      <h2>Start with the finding</h2>
-      <p>Explain what was previously known and what your discovery adds or corrects. Give dates so readers can place the finding in context. Earlier history can provide background, as long as the discovery concerns the past century.</p>
-      <h2>Show the evidence</h2>
-      <p>Describe how you reached your conclusion. Help readers locate the sources you relied on, using details such as archive names, collection numbers, page references, or links. Distinguish what you can document from what you infer.</p>
-      <h2>Write for a curious reader</h2>
-      <p>Use as much space as the discovery needs. Explain specialized terms as you go, and give each illustration a caption and a source. Include a title and the names of all authors.</p>
+      <p class="lead">We welcome new discoveries about cryptography from the past 100 years. <strong>One- and two-page papers are especially welcome.</strong> A single letter that changes a date or credits an overlooked inventor can be a complete article.</p>
+      <h2 id="length">Length and appendices</h2>
+      <p>There is no minimum length. The <strong>12-page limit</strong> includes the title, abstract if present, main text, figures, tables, notes, and AI disclosure. References and appendices do not count toward the limit.</p>
+      <p><strong>Appendices may be any length.</strong> Reviewers may read only part of an appendix or skip it entirely. Keep the central claim, reasoning, and decisive evidence in the main paper. For instance, quote the lines that establish a date in the article and put the full transcription in an appendix.</p>
+
+      <h2 id="format">Manuscript format</h2>
+      <p>Submit one readable PDF, including references and any appendices. Use the writing tool and layout you prefer. A single column, 11- or 12-point type, and margins of about an inch (2.5 cm) on A4 or US Letter are useful starting points. Number the pages and keep scans legible at normal viewing size.</p>
+      <p>The LaTeX template is optional. Edit the title and author fields, replace the prompts, and remove sections you don’t need. Compile twice with pdfLaTeX to resolve citations. Only the PDF is needed for review.</p>
+      <div class="template-links">
+        <a class="outline" href="templates/jca-article.tex" download>Download LaTeX (.tex) <svg aria-hidden="true"><use href="assets/icons.svg#download"/></svg></a>
+        <a class="text-link" href="templates/jca-article.pdf">Preview the PDF</a>
+      </div>
+
+      <h2 id="structure">How to present a discovery</h2>
+      <p>We especially prize articles that uncover a cryptographic conspiracy or solve a longstanding cryptographic mystery. Explain what people suspected, which evidence was missing, and what your discovery establishes.</p>
+      <p>Start with a descriptive title and all authors’ names in publication order. A short note can cover the following points in a few paragraphs. For a longer paper, consider a brief abstract and section headings.</p>
+      <ol class="writing-guide">
+        <li><strong>State the finding.</strong> Give the relevant dates and explain what earlier accounts said. Earlier history can provide context if the discovery concerns the past century.</li>
+        <li><strong>Show the evidence.</strong> Identify the document, machine, interview, or other source. Explain how you established its origin and date. Define specialized terms for readers outside your field.</li>
+        <li><strong>Explain what changes.</strong> Walk readers from the evidence to your conclusion. Distinguish documented facts from inferences, address plausible alternatives, and say what remains uncertain.</li>
+      </ol>
+
+      <h2 id="sources">Sources and illustrations</h2>
+      <p>Use any consistent citation style that lets readers find the evidence. For an archival item, give the repository, collection, box or shelfmark, item, date, and page or folio where available. For a publication, give the author, title, publication date, and relevant pages. Add stable links or identifiers when available.</p>
+      <p>Identify translations and mark uncertain readings in transcriptions. Caption each figure or table, credit its source, and explain any edits that affect interpretation. Clearly label reconstructions and AI-generated illustrations.</p>
+
       <h2 id="ai">Disclose AI use</h2>
-      <p>AI-assisted and fully AI-written articles are welcome. Make the article readable and include an explicit statement in the manuscript and the submission form explaining what AI did. Verify the claims and sources before submitting.</p>
+      <p>We welcome readable AI-assisted and fully AI-written articles. If you used AI, explain what it did in both the PDF and your GitHub submission. Check the facts, quotations, and references against the sources. A disclosure might read as follows.</p>
       <blockquote>“I used AI to transcribe the handwritten notes and draft the article. I compared the quotations against the originals and checked each reference.”</blockquote>
-      <p>Adapt this example to describe your actual process. If you didn’t use AI, write “No AI was used” in the submission.</p>
-      <h2>Prepare your submission</h2>
-      <p>Submit through a GitHub issue with your article title, author names, a brief account of the discovery, and your AI disclosure. Attach the PDF or provide a public link. You can also submit the PDF in a pull request.</p>
-      <p><strong>Both routes are public.</strong> Obtain permission to share the article and check the PDF for private details before uploading. The editor will respond on GitHub. Only accepted articles appear in the <a href="archive.html">archive</a>.</p>
+      <p>Describe your own process. If you didn’t use AI, write “No AI was used” in the submission.</p>
+
+      <h2 id="submit">Submit through GitHub</h2>
+      <p><strong>Both submission routes are public.</strong> Get permission to share the article and its illustrations. Check the PDF, its metadata, and any links for private information before uploading.</p>
+      <p>Choose one route. Use the article title as the issue or pull request title. Include the authors, a short account of the discovery and evidence, and your AI disclosure.</p>
+      <ul class="writing-guide">
+        <li><strong>GitHub issue.</strong> Fill out the article submission form. Attach the PDF and wait for the upload to finish, or paste a public link to the PDF.</li>
+        <li><strong>Pull request.</strong> Fork the repository, add <code>Article Title -- Author Name.pdf</code> to <code>docs/articles/</code>, and open a pull request to <code>main</code>. Complete the submission template.</li>
+      </ul>
+      <p>The editor will respond on GitHub. Keep revisions in the original issue or pull request. Only accepted articles appear in the <a href="archive.html">archive</a>.</p>
       <div class="actions"><a class="primary" href="submit.html">Prepare a submission <svg aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a></div>
     </article>
 

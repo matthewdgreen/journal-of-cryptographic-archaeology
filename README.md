@@ -6,6 +6,8 @@ The journal welcomes new discoveries in the history of cryptography over the pas
 
 ## Submit an article
 
+One- and two-page papers are welcome. Submit one PDF with up to 12 pages for the paper, excluding references and appendices. Appendices can be any length. Reviewers may skip them, so include all essential evidence in the main paper. Formatting is flexible. See the [optional LaTeX template](docs/templates/jca-article.tex) and [compiled preview](docs/templates/jca-article.pdf).
+
 [Open an article submission issue](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/issues/new?template=article.yml) and attach your PDF or link to a public copy. Use the article title as the issue title. The [submission portal](https://cryptoarcheology.org/submit.html) also lets you prepare a draft locally. Keep the draft JSON on your device.
 
 Alternatively, fork this repository, add your PDF under `docs/articles/` as `Article Title -- Author Name.pdf`, then [open a pull request](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/compare) against `main`. Complete the article template. Use the same issue or branch for revisions.
@@ -56,6 +58,10 @@ python3 -m http.server 43731 --bind 127.0.0.1 --directory _site
 ```
 
 Visit [localhost](http://127.0.0.1:43731/). With Python Playwright and Google Chrome installed, run `python3 tests/site.py` in a second terminal. Tests check the GitHub links and draft handling without opening a public issue or pull request.
+
+### Update the optional LaTeX template
+
+Edit `docs/templates/jca-article.tex`. Run `pdflatex -output-directory=/tmp docs/templates/jca-article.tex` twice to resolve citations, check the output, and copy the resulting PDF to `docs/templates/jca-article.pdf`. Only manuscripts in `docs/articles/` appear in the archive.
 
 ## Artwork and typography
 

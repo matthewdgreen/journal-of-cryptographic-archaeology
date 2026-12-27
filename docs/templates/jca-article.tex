@@ -1,0 +1,107 @@
+% Journal of Cryptographic Archeology | Optional article template
+% Compile twice with pdflatex jca-article.tex, or use pdfLaTeX in Overleaf.
+% Replace the guidance below with your text. Delete any sections you do not need.
+% One- or two-page discoveries are welcome. There is no minimum length.
+% Maximum 12 pages including the title, abstract, figures, tables, notes and
+% AI disclosure. References and appendices are excluded. Appendices are unlimited.
+% Reviewers may skip some or all appendix material. Keep the main case complete.
+% Submit one PDF, including any appendices. You do not need to send this source.
+
+\documentclass[11pt,letterpaper]{article} % a4paper also works
+\usepackage[margin=1in,headheight=16pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tgpagella}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+% Edit these fields. Escape special characters such as \& and \%.
+\newcommand{\articletitle}{A title that states the discovery}
+\newcommand{\articleauthors}{First Author and Second Author}
+\newcommand{\articledate}{\today}
+
+\definecolor{oxblood}{HTML}{852F25}
+\definecolor{ink}{HTML}{26231F}
+\hypersetup{pdftitle={\articletitle},pdfauthor={\articleauthors},
+  colorlinks=true,linkcolor=oxblood,citecolor=oxblood,urlcolor=oxblood}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{oxblood}\small\textsc{Journal of Cryptographic Archeology}}
+\fancyhead[R]{\small\textit{Manuscript}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\titleformat{\section}{\large\bfseries\color{oxblood}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.25em}
+\linespread{1.09}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\urlstyle{same}
+
+\begin{document}
+\color{ink}
+{\LARGE\bfseries \articletitle\par}
+{\large \articleauthors\par}
+{\small\itshape \articledate\par}
+\vspace{0.45em}
+\hrule
+\vspace{0.7em}
+
+% Optional. For a short note, the first paragraph can serve as the abstract.
+\textbf{Abstract.} State what you discovered, identify the source that made
+the discovery possible, and explain which part of the historical record changes.
+
+% These headings are suggestions. A single continuous narrative is welcome.
+\section*{The finding}
+Open with the new fact. Explain when and where it happened and what earlier
+accounts reported. For a revised date, for example, give both the previously
+accepted date and the earliest date your evidence supports.
+
+\section*{The evidence}
+Identify the document, object, or testimony that supports your claim. Point
+readers to the exact passage or feature that matters~\cite{source}. Explain how
+you established its date and origin. Include enough evidence here for readers
+to assess the claim without consulting an appendix.
+
+If you quote a document, give the original wording and identify any translation.
+For an illustration, use the caption to tell readers what to look for and where
+the image came from.
+
+% Optional illustration. Supply the image file and uncomment the lines below.
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=0.75\linewidth]{document.pdf}
+%   \caption{Describe the relevant detail. Give the source, shelfmark and credit.}
+%   \label{fig:document}
+% \end{figure}
+
+\section*{What changes}
+Explain how the evidence supports your conclusion. Consider other plausible
+interpretations and say which questions remain open. A dated drawing might
+establish when a design existed while leaving its first use uncertain.
+
+\section*{AI disclosure}
+% If you used AI, replace the following prompt with a specific account.
+% If you did not use AI, you may write "No AI was used."
+Describe any use of AI in research, transcription, translation, drafting,
+illustration, or editing. Use the same disclosure in your GitHub submission.
+
+% Any consistent citation style is welcome. Replace this entry with a real source.
+\begin{thebibliography}{9}
+\bibitem{source}
+Author or issuing body. \emph{Title or description of item}. Date.
+Collection, box, folder, page or folio. Repository, location.
+% Add a stable link if available, for example \url{https://example.org/record}.
+\end{thebibliography}
+
+% Optional. Add as many appendices as needed after the references.
+% \clearpage
+% \appendix
+% \section{Full transcription}\label{app:transcription}
+% Identify the original document and explain any editorial conventions.
+% \section{Additional illustrations}
+% Supply captions and credits for each image.
+
+\end{document}

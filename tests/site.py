@@ -17,7 +17,17 @@ with sync_playwright() as playwright:
         page.goto(base + path)
         page.evaluate('document.fonts.ready')
         expect(page.locator('nav a[href="archive.html"]')).to_have_count(1)
+        if path in ('guidelines.html', 'submit.html'):
+            expect(page.locator('main')).to_contain_text('12-page' if path == 'guidelines.html' else '12 pages')
+            with page.expect_download() as source:
+                page.locator('a[download][href="templates/jca-article.tex"]').click()
+            assert source.value.suggested_filename == 'jca-article.tex'
+            assert r'\documentclass' in source.value.path().read_text()
+            href = page.locator('a[href="templates/jca-article.pdf"]').get_attribute('href')
+            preview = page.request.get(base + href)
+            assert preview.ok and preview.body().startswith(b'%PDF-')
         if path == 'archive.html':
+            expect(page.locator('.entry a[href*="jca-article.pdf"]')).to_have_count(0)
             entries = page.locator('.entry')
             if entries.count():
                 query = page.locator('#search')

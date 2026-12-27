@@ -17,4 +17,5 @@
     <circle cx="20" cy="32" r="3"/>
     <path stroke-width="1.2" d="m15 25 9-4m3 7-4 9m14-21 9-9M26 48h22"/>
   </symbol>
+  <symbol viewBox="0 0 24 24" id="download"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
 </svg>

@@ -261,3 +261,12 @@ legend { font: 500 1.8rem/1.25 var(--serif); letter-spacing: -.03em; padding: 0;
   .aftercare { margin: 26px 0 38px }
   .portal .layout { margin-top: 36px }
 }
+
+.reading .lead strong { font-weight: 600 }
+.template-links { display: flex; flex-wrap: wrap; gap: 16px 26px; align-items: center; margin-top: 22px }
+.template-links .text-link { color: var(--rust) }
+.writing-guide { padding-left: 1.45em; font-size: 1.08rem; line-height: 1.7; color: #433f38 }
+.writing-guide li { padding-left: .4em; margin-block: .8em }
+.writing-guide li::marker { font-weight: 600; color: var(--rust) }
+.writing-guide code { font: .93em var(--mono); overflow-wrap: anywhere }
+.submission-length { max-width: 80ch; margin-top: 18px }
