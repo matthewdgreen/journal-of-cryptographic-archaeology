@@ -1,12 +1,12 @@
 # Journal of Cryptographic Archeology
 
-[Journal website](https://matthewdgreen.github.io/journal-of-cryptographic-archeology/) · [Article archive](https://matthewdgreen.github.io/journal-of-cryptographic-archeology/archive.html) · [Author guidelines](https://matthewdgreen.github.io/journal-of-cryptographic-archeology/guidelines.html) · [Submission portal](https://matthewdgreen.github.io/journal-of-cryptographic-archeology/submit.html)
+[Journal website](https://cryptoarcheology.org/) · [Article archive](https://cryptoarcheology.org/archive.html) · [Author guidelines](https://cryptoarcheology.org/guidelines.html) · [Submission portal](https://cryptoarcheology.org/submit.html)
 
 The journal welcomes new discoveries in the history of cryptography over the past 100 years. AI-written and AI-assisted articles are welcome if they are readable and explicitly disclose AI use.
 
 ## Submit an article
 
-[Open an article submission issue](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/issues/new?template=article.yml) and attach your PDF or link to a public copy. Use the article title as the issue title. The [submission portal](https://matthewdgreen.github.io/journal-of-cryptographic-archeology/submit.html) also lets you prepare a draft locally. Keep the draft JSON on your device.
+[Open an article submission issue](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/issues/new?template=article.yml) and attach your PDF or link to a public copy. Use the article title as the issue title. The [submission portal](https://cryptoarcheology.org/submit.html) also lets you prepare a draft locally. Keep the draft JSON on your device.
 
 Alternatively, fork this repository, add your PDF under `docs/articles/` as `Article Title -- Author Name.pdf`, then [open a pull request](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/compare) against `main`. Complete the article template. Use the same issue or branch for revisions.
 
@@ -29,7 +29,7 @@ To inspect the queue locally with the GitHub CLI, run `python3 check_submissions
 
 1. Name the final PDF `Article Title -- Author Name.pdf`. Use a space on either side of the two hyphens. For example, `The Missing Ledger -- Jane Smith and Alex Brown.pdf`.
 2. [Upload the PDF on GitHub](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/upload/main/docs/articles) and choose **Commit changes** on `main`. Only upload material ready to be public.
-3. Wait for [Publish journal](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/actions/workflows/pages.yml) to finish. Check the [archive](https://matthewdgreen.github.io/journal-of-cryptographic-archeology/archive.html). The latest article also appears on the homepage.
+3. Wait for [Publish journal](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/actions/workflows/pages.yml) to finish. Check the [archive](https://cryptoarcheology.org/archive.html). The latest article also appears on the homepage.
 
 Every PDF directly in `docs/articles/` is published. You can upload several at once. If you omit the separator, the filename becomes the title and the byline is omitted. The publication date is the first commit adding that filename to the main branch, in New York time. For a correction, replace the PDF under the same name to preserve the date and link.
 

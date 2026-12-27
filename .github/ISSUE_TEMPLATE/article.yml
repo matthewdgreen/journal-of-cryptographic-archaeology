@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        **Use the article title as the issue title.** Read the [author guidelines](https://matthewdgreen.github.io/journal-of-cryptographic-archeology/guidelines.html) before submitting.
+        **Use the article title as the issue title.** Read the [author guidelines](https://cryptoarcheology.org/guidelines.html) before submitting.
 
         **This is public.** GitHub uploads attachments immediately. Check the PDF and its metadata for private information before attaching it. Leave out private contact details. The editor will reply in this issue. Only accepted articles appear in the journal archive.
   - type: input
