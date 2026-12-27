@@ -1,4 +1,4 @@
-# Journal of Cryptographic Archeology
+# Journal of Cryptographic Archaeology
 
 [Journal website](https://cryptoarcheology.org/) · [Article archive](https://cryptoarcheology.org/archive.html) · [Author guidelines](https://cryptoarcheology.org/guidelines.html) · [Submission portal](https://cryptoarcheology.org/submit.html)
 
@@ -8,20 +8,20 @@ The journal welcomes new discoveries in the history of cryptography over the pas
 
 One- and two-page papers are welcome. Submit one PDF with up to 12 pages for the paper, excluding references and appendices. Appendices can be any length. Reviewers may skip them, so include all essential evidence in the main paper. Formatting is flexible. See the [optional LaTeX template](docs/templates/jca-article.tex) and [compiled preview](docs/templates/jca-article.pdf).
 
-[Open an article submission issue](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/issues/new?template=article.yml) and attach your PDF or link to a public copy. Use the article title as the issue title. The [submission portal](https://cryptoarcheology.org/submit.html) also lets you prepare a draft locally. Keep the draft JSON on your device.
+[Open an article submission issue](https://github.com/matthewdgreen/journal-of-cryptographic-archaeology/issues/new?template=article.yml) and attach your PDF or link to a public copy. Use the article title as the issue title. The [submission portal](https://cryptoarcheology.org/submit.html) also lets you prepare a draft locally. Keep the draft JSON on your device.
 
-Alternatively, fork this repository, add your PDF under `docs/articles/` as `Article Title -- Author Name.pdf`, then [open a pull request](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/compare) against `main`. Complete the article template. Use the same issue or branch for revisions.
+Alternatively, fork this repository, add your PDF under `docs/articles/` as `Article Title -- Author Name.pdf`, then [open a pull request](https://github.com/matthewdgreen/journal-of-cryptographic-archaeology/compare) against `main`. Complete the article template. Use the same issue or branch for revisions.
 
 **Both routes are public.** Check the manuscript, its metadata, and any links before uploading. Include author names, the discovery and evidence, and an explicit AI statement. Keep private contact details out of the submission.
 
 ## Review submissions
 
-- [Submission issues](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/issues?q=is%3Aissue+is%3Aopen+label%3Asubmission) carry the `submission` label. For accepted work, publish the approved PDF using the steps below, then close the issue with a link to the published PDF. Closing an issue alone never adds it to the archive.
-- [Pull requests](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/pulls) publish on merge to `main`. Review the PDF and all changed files before merging. An article submission should add only its PDF and optional matching metadata. Close declined PRs without merging.
+- [Submission issues](https://github.com/matthewdgreen/journal-of-cryptographic-archaeology/issues?q=is%3Aissue+is%3Aopen+label%3Asubmission) carry the `submission` label. For accepted work, publish the approved PDF using the steps below, then close the issue with a link to the published PDF. Closing an issue alone never adds it to the archive.
+- [Pull requests](https://github.com/matthewdgreen/journal-of-cryptographic-archaeology/pulls) publish on merge to `main`. Review the PDF and all changed files before merging. An article submission should add only its PDF and optional matching metadata. Close declined PRs without merging.
 
 ### Submission alerts
 
-[Check article submissions](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/actions/workflows/submissions.yml) runs on Mondays and Thursdays at 9:17 a.m. New York time. It checks open issues and pull requests for the `submission` label. It also recognizes the journal form headings on issues and looks for added, revised, or renamed PDFs directly in `docs/articles/` on pull requests. This includes draft pull requests. It skips closed items and ignores PDF deletions. It assigns new submissions to @matthewdgreen through GitHub Actions, which makes the assignment public and triggers GitHub’s notification system. Existing assignments stay in place. Removing the editor from a still-open submission makes it eligible again.
+[Check article submissions](https://github.com/matthewdgreen/journal-of-cryptographic-archaeology/actions/workflows/submissions.yml) runs on Mondays and Thursdays at 9:17 a.m. New York time. It checks open issues and pull requests for the `submission` label. It also recognizes the journal form headings on issues and looks for added, revised, or renamed PDFs directly in `docs/articles/` on pull requests. This includes draft pull requests. It skips closed items and ignores PDF deletions. It assigns new submissions to @matthewdgreen through GitHub Actions, which makes the assignment public and triggers GitHub’s notification system. Existing assignments stay in place. Removing the editor from a still-open submission makes it eligible again.
 
 To receive email, enable email for participating notifications in [GitHub notification settings](https://github.com/settings/notifications). The workflow does not send separate email or post comments. It never opens attachments or changes the archive.
 
@@ -30,8 +30,8 @@ To inspect the queue locally with the GitHub CLI, run `python3 check_submissions
 ## Publish an article
 
 1. Name the final PDF `Article Title -- Author Name.pdf`. Use a space on either side of the two hyphens. For example, `The Missing Ledger -- Jane Smith and Alex Brown.pdf`.
-2. [Upload the PDF on GitHub](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/upload/main/docs/articles) and choose **Commit changes** on `main`. Only upload material ready to be public.
-3. Wait for [Publish journal](https://github.com/matthewdgreen/journal-of-cryptographic-archeology/actions/workflows/pages.yml) to finish. Check the [archive](https://cryptoarcheology.org/archive.html). The latest article also appears on the homepage.
+2. [Upload the PDF on GitHub](https://github.com/matthewdgreen/journal-of-cryptographic-archaeology/upload/main/docs/articles) and choose **Commit changes** on `main`. Only upload material ready to be public.
+3. Wait for [Publish journal](https://github.com/matthewdgreen/journal-of-cryptographic-archaeology/actions/workflows/pages.yml) to finish. Check the [archive](https://cryptoarcheology.org/archive.html). The latest article also appears on the homepage.
 
 Every PDF directly in `docs/articles/` is published. You can upload several at once. If you omit the separator, the filename becomes the title and the byline is omitted. The publication date is the first commit adding that filename to the main branch, in New York time. For a correction, replace the PDF under the same name to preserve the date and link.
 

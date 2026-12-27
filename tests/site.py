@@ -16,6 +16,11 @@ with sync_playwright() as playwright:
     for path in ('', 'archive.html', 'guidelines.html', 'about.html', 'submit.html'):
         page.goto(base + path)
         page.evaluate('document.fonts.ready')
+        journal = 'Journal of Cryptographic Archaeology'
+        assert page.title().endswith(journal)
+        expect(page.locator('footer .wrap > a')).to_have_text(journal)
+        if not path:
+            expect(page.locator('#journal')).to_contain_text('Archaeology')
         expect(page.locator('nav a[href="archive.html"]')).to_have_count(1)
         if path in ('guidelines.html', 'submit.html'):
             expect(page.locator('main')).to_contain_text('12-page' if path == 'guidelines.html' else '12 pages')
@@ -59,7 +64,7 @@ with sync_playwright() as playwright:
     page.click('nav .outline')
     expect(page.locator('#submission')).to_be_visible()
 
-    repo = 'https://github.com/matthewdgreen/journal-of-cryptographic-archeology'
+    repo = 'https://github.com/matthewdgreen/journal-of-cryptographic-archaeology'
     issue = repo + '/issues/new?template=article.yml'
     expect(page.locator('#issue')).to_have_attribute('href', issue)
     expect(page.locator('#pull-request a')).to_have_attribute('href', repo + '/fork')

@@ -4,7 +4,7 @@ import json
 from pathlib import PurePosixPath
 import subprocess
 
-REPO = 'matthewdgreen/journal-of-cryptographic-archeology'
+REPO = 'matthewdgreen/journal-of-cryptographic-archaeology'
 EDITOR = 'matthewdgreen'
 ISSUES = f'repos/{REPO}/issues'
 

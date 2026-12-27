@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   notify:
-    if: github.repository == 'matthewdgreen/journal-of-cryptographic-archeology' && github.ref == 'refs/heads/main'
+    if: github.repository == 'matthewdgreen/journal-of-cryptographic-archaeology' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

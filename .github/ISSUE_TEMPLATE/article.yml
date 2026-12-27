@@ -1,5 +1,5 @@
 name: Article submission
-description: Submit a PDF to the Journal of Cryptographic Archeology for public review.
+description: Submit a PDF to the Journal of Cryptographic Archaeology for public review.
 labels: ["submission"]
 body:
   - type: markdown
